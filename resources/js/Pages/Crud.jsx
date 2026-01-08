@@ -7,10 +7,13 @@ import ItemsTable from "@/Components/Crud/ItemsTable";
 export default function CrudMain() {
   const [items, setItems] = useState([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [search, setSearch] = useState("");
 
-  const fetchItems = async () => {
+  const fetchItems = async (q = "") => {
     try {
-      const res = await axios.get("/api/items");
+      const res = await axios.get("/items", {
+        params: { search: q }
+      });
       setItems(res.data);
     } catch (err) {
       console.error(err);
@@ -23,7 +26,7 @@ export default function CrudMain() {
 
   const handleSaveItem = async (formData) => {
     try {
-      await axios.post("/crud/add", formData);
+      await axios.post("/crud/add/normal", formData);
       fetchItems(); // Refresh table
       setIsModalOpen(false);
     } catch (err) {
@@ -40,6 +43,17 @@ export default function CrudMain() {
           {/* HEADER */}
           <div className="flex items-center justify-between">
             <h1 className="text-2xl font-bold">Items (CRUD)</h1>
+
+            <input
+              type="text"
+              placeholder="Search items..."
+              className="border rounded px-3 py-2"
+              value={search}
+              onChange={(e) => {
+                setSearch(e.target.value);
+                fetchItems(e.target.value);
+              }}
+            />
 
             <button
               className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"

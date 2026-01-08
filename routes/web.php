@@ -22,7 +22,8 @@ Route::get('/dashboard', function () {
 Route::middleware(['auth'])->group(function () {
     Route::get('/crud', [CrudController::class, 'crudPage'])->name('crud');
     Route::post('/crud/add', [CrudController::class, 'addEncryptedItem']);
-    Route::get('/api/items', [CrudController::class, 'getItems']);
+    Route::post('/crud/add/normal', [CrudController::class, 'addItem']);
+    Route::get('/items', [CrudController::class, 'getItems']);
 });
 
 Route::middleware('auth')->group(function () {

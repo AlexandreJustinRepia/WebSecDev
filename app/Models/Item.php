@@ -9,5 +9,8 @@ class Item extends Model
     protected $fillable = [
         'name',
         'description',
+        'name_index',
+        'description_index',
     ];
+
 }
